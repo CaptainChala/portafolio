@@ -48,19 +48,19 @@ Las capturas deben usar siempre datos de ejemplo: nada de datos personales, clav
 
 ## Desarrollo
 
-Requiere Node.js 20 o superior.
+Requiere Node.js 22.13 o superior y pnpm 11 (la versión exacta está en `packageManager` de `package.json`; `corepack enable` la instala sola).
 
 ```bash
-npm install
-npm start          # servidor de desarrollo en http://localhost:4200
-npm run build      # compila a dist/ (por defecto con base-href "/")
-npm test           # pruebas con Karma; necesita un navegador Chromium (Chrome o Edge)
+pnpm install
+pnpm start         # servidor de desarrollo en http://localhost:4200
+pnpm build         # compila a dist/ (por defecto con base-href "/")
+pnpm test          # pruebas con Karma; necesita un navegador Chromium (Chrome o Edge)
 ```
 
-Si Karma no encuentra el navegador, define `CHROME_BIN` con la ruta del ejecutable y usa `npx ng test --watch=false --browsers=ChromeHeadless`.
+Si Karma no encuentra el navegador, define `CHROME_BIN` con la ruta del ejecutable y usa `pnpm ng test --watch=false --browsers=ChromeHeadless`.
 
 ## Publicación
 
-Cada push a `main` ejecuta `.github/workflows/deploy.yaml`, que instala dependencias, compila con `--base-href=/portafolio/` y publica el resultado en la rama `gh-pages` con [`angular-cli-ghpages`](https://github.com/angular-schule/angular-cli-ghpages). El workflow también se puede lanzar a mano desde la pestaña *Actions*.
+Cada push a `main` ejecuta `.github/workflows/deploy.yaml`, que instala dependencias con pnpm (respetando `pnpm-lock.yaml`), compila con `--base-href=/portafolio/` y publica el resultado en la rama `gh-pages` con [`angular-cli-ghpages`](https://github.com/angular-schule/angular-cli-ghpages). El workflow también se puede lanzar a mano desde la pestaña *Actions*.
 
 El workflow usa el `GITHUB_TOKEN` que entrega Actions y firma el commit de publicación con el bot de GitHub Actions, así que no hay credenciales ni correos personales en el repositorio.
