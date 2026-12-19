@@ -26,9 +26,9 @@
         @if (item.type === 'video') {
           <video [src]="item.src" [poster]="item.poster" [muted]="true" loop playsinline preload="metadata"
             [autoplay]="!reducedMotion" [controls]="reducedMotion" [attr.aria-label]="item.alt"
-            class="block aspect-[16/10] w-full object-cover object-top"></video>
+            [style.aspect-ratio]="item.ratio" class="block aspect-[16/10] w-full object-cover object-top"></video>
         } @else {
-          <img [src]="item.src" [alt]="item.alt" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
+          <img [src]="item.src" [alt]="item.alt" loading="lazy" [style.aspect-ratio]="item.ratio" class="block aspect-[16/10] w-full object-cover object-top">
         }
       </div>
     }
