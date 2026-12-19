@@ -71,7 +71,6 @@
         "test": {
           "builder": "@angular/build:karma",
           "options": {
-            "outputPath": "dist/portafolio",
             "scripts": [
               "node_modules/preline/dist/index.js"
             ],

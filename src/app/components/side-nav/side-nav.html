@@ -1,0 +1,18 @@
+<nav aria-label="Secciones del portafolio">
+  <ul class="space-y-1 text-sm">
+    @for (item of items; track item.id) {
+      <li>
+        <a [href]="'#' + item.id"
+          class="group flex items-center gap-3 py-1.5"
+          [class.text-zinc-100]="active() === item.id"
+          [class.text-zinc-500]="active() !== item.id"
+          [attr.aria-current]="active() === item.id ? 'true' : null">
+          <span class="h-px transition-all duration-200 group-hover:w-14 group-hover:bg-zinc-300"
+            [class.w-14]="active() === item.id" [class.bg-emerald-400]="active() === item.id"
+            [class.w-8]="active() !== item.id" [class.bg-zinc-700]="active() !== item.id"></span>
+          <span class="uppercase tracking-widest text-xs font-medium group-hover:text-zinc-100">{{ item.label }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

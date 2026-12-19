@@ -3,4 +3,21 @@
 
 @plugin "@tailwindcss/forms";
 
+/* Los componentes de Angular son elementos "inline" por defecto: sin esto, el espaciado entre secciones no se aplica. */
+@layer base {
+  app-header, app-content, app-profile, app-side-nav, app-about, app-projects, app-experience,
+  app-recomdendaciones, app-education, app-skills, app-footer, app-project-modal, app-media-gallery {
+    display: block;
+  }
+}
+
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+/* En pantallas anchas no hay barra superior: menos margen al saltar a una sección. */
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

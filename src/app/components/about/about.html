@@ -1,0 +1,20 @@
+<section id="about">
+  <h2 class="text-2xl font-semibold text-zinc-100 mb-6">Sobre mí</h2>
+  <p class="text-lg leading-relaxed text-zinc-400 max-w-3xl">
+    Desarrollador full stack enfocado en tres cosas: apps móviles con React Native y Expo, aplicaciones de punta a punta
+    en TypeScript con React y NestJS, y APIs REST con Django y Django REST Framework. Me hago cargo del producto completo,
+    del modelo de datos al despliegue, con PostgreSQL, pruebas y CI. Tengo un producto propio en producción y he desarrollado
+    sistemas a medida para clientes.
+  </p>
+
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    @for (p of pillars; track p.id) {
+      <button type="button" (click)="showProjects(p.id)"
+        class="group text-left rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 transition hover:border-emerald-500/50 hover:bg-zinc-900 focus-visible:outline-2 focus-visible:outline-emerald-400">
+        <h3 class="font-semibold text-zinc-100">{{ p.label }}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400">{{ p.blurb }}</p>
+        <span class="mt-4 inline-block text-sm text-emerald-400 group-hover:underline">Ver proyectos →</span>
+      </button>
+    }
+  </div>
+</section>

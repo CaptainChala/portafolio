@@ -6,19 +6,19 @@ Mi portafolio personal: una página con mi perfil, proyectos, experiencia, educa
 
 ## Secciones
 
-- **Perfil:** presentación y datos de contacto.
-- **Proyectos:** los proyectos que he construido, con su stack, estado y enlaces al sitio o al repositorio cuando son públicos.
-- **Experiencia y educación.**
+- **Sobre mí:** el enfoque (React Native, TypeScript full stack con React + NestJS, y Django + REST) con tres accesos que filtran los proyectos.
+- **Proyectos:** tarjetas con filtro por enfoque. Cada una abre una ficha de detalle (en un modal) con el resumen, las decisiones técnicas, lo que falta y, cuando hay, capturas o videos del proyecto funcionando.
+- **Experiencia, recomendaciones y educación.**
 - **Skills:** lenguajes, backend, frontend y móvil, datos e infraestructura, y herramientas.
 
-Es una sola página con navegación por anclas (sin rutas), con diseño adaptable a móvil y a escritorio.
+Es una sola página (sin rutas). En pantallas anchas la identidad y la navegación quedan fijas en una barra lateral que marca la sección visible; en móvil y tablet pasan a una barra superior. Cada ficha de proyecto tiene enlace propio (`#proyecto-<slug>`).
 
 ## Tecnologías
 
 | | |
 |---|---|
-| Framework | Angular 20 (componentes standalone, plantillas con control de flujo `@if`) |
-| Estilos | Tailwind CSS 4 + Preline |
+| Framework | Angular 20 (componentes standalone, señales y plantillas con control de flujo `@if`/`@for`) |
+| Estilos | Tailwind CSS 4 |
 | Lenguaje | TypeScript |
 | Tests | Jasmine + Karma (`ng test`) |
 | Publicación | GitHub Actions + GitHub Pages |
@@ -26,11 +26,25 @@ Es una sola página con navegación por anclas (sin rutas), con diseño adaptabl
 ## Estructura
 
 ```
-src/app/components/
-  header/ profile/ content/ projects/ experience/ education/ skills/ footer/
+src/app/
+  data/projects.data.ts      proyectos: tarjeta, ficha de detalle y medios
+  state/portfolio.state.ts   filtro activo y proyecto abierto (se refleja en la URL)
+  components/
+    content/                 layout: barra lateral + contenido
+    profile/ side-nav/       identidad, contacto y navegación con sección activa
+    about/ projects/ experience/ recomdendaciones/ education/ skills/ footer/
+    project-modal/           ficha de detalle (accesible: Esc, foco atrapado, scroll bloqueado)
+    media-gallery/           carrusel de imágenes y videos con marcos de teléfono o navegador
+public/media/<slug>/         capturas y videos de cada proyecto
 ```
 
-Los contenidos que cambian con más frecuencia (la lista de proyectos y de skills) están como datos en `projects.ts` y `skills.ts`; el resto del texto vive en las plantillas HTML de cada componente. Para agregar un proyecto basta con añadir un objeto a la lista de `projects.ts`.
+### Agregar un proyecto o sus capturas
+
+1. Agrega un objeto a `PROJECTS` en `src/app/data/projects.data.ts` (resumen, enfoque, decisiones técnicas, enlaces).
+2. Pon las imágenes (WebP) y videos (WebM o MP4, cortos y sin audio) en `public/media/<slug>/` y lístalos en `media`, con su texto `alt`. Si el proyecto es móvil usa `frame: 'phone'`; si es web, `frame: 'browser'`.
+3. Con `prefers-reduced-motion` activado los videos no se reproducen solos.
+
+Las capturas deben usar siempre datos de ejemplo: nada de datos personales, claves ni cuentas reales.
 
 ## Desarrollo
 
@@ -40,8 +54,10 @@ Requiere Node.js 20 o superior.
 npm install
 npm start          # servidor de desarrollo en http://localhost:4200
 npm run build      # compila a dist/ (por defecto con base-href "/")
-npm test           # pruebas unitarias con Karma (necesita Chrome)
+npm test           # pruebas con Karma; necesita un navegador Chromium (Chrome o Edge)
 ```
+
+Si Karma no encuentra el navegador, define `CHROME_BIN` con la ruta del ejecutable y usa `npx ng test --watch=false --browsers=ChromeHeadless`.
 
 ## Publicación
 
