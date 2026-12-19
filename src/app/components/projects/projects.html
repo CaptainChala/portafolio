@@ -21,8 +21,15 @@
 
         <div class="mt-4 flex gap-4 text-sm">
           @if (p.live) { <a [href]="p.live" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">Ver sitio ↗</a> }
-          @if (p.repo) { <a [href]="p.repo" target="_blank" rel="noopener" class="text-zinc-300 hover:underline">Código ↗</a> }
-          @else { <span class="text-zinc-500">Repositorio privado</span> }
+          @if (p.links) {
+            @for (l of p.links; track l.url) {
+              <a [href]="l.url" target="_blank" rel="noopener" class="text-zinc-300 hover:underline">{{ l.label }} ↗</a>
+            }
+          } @else if (p.repo) {
+            <a [href]="p.repo" target="_blank" rel="noopener" class="text-zinc-300 hover:underline">Código ↗</a>
+          } @else {
+            <span class="text-zinc-500">Repositorio privado</span>
+          }
         </div>
       </article>
     }

@@ -1,5 +1,10 @@
 import { Component } from '@angular/core';
 
+interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 interface Project {
   name: string;
   description: string;
@@ -7,6 +12,8 @@ interface Project {
   status?: string;
   live?: string;
   repo?: string;
+  // Para proyectos con más de un repositorio público (reemplaza a `repo`).
+  links?: ProjectLink[];
   featured?: boolean;
 }
 
@@ -34,22 +41,20 @@ export class Projects {
       status: 'En desarrollo',
     },
     {
-      name: 'ChanclasWarden',
+      name: 'Catálogo de plantas',
       description:
-        'Gestor de contraseñas zero-knowledge al estilo Bitwarden: la bóveda se cifra en el equipo del usuario. Funciona como app de escritorio (SQLite) o como servidor + web con sincronización.',
-      technologies: ['NestJS', 'Prisma', 'React', 'Electron', 'PostgreSQL', 'Docker'],
+        'Catálogo para una tienda de plantas: API con fotos y login de administración, sitio web para que los clientes consulten por WhatsApp y app móvil para administrar el catálogo desde el celular.',
+      technologies: ['Django', 'DRF', 'PostgreSQL', 'React', 'TypeScript', 'React Native', 'Expo', 'TanStack Query', 'GitHub Actions'],
+      links: [
+        { label: 'API y sitio web', url: 'https://github.com/CaptainChala/CatalogoPlantas' },
+        { label: 'App móvil', url: 'https://github.com/CaptainChala/PlantasMobile' },
+      ],
     },
     {
       name: 'Obstetricia',
       description:
         'Seguimiento de salud obstétrica con roles (admin, profesional, paciente): ciclos, control de embarazo e ingestas anticonceptivas. Reescritura completa desde Spring Boot a NestJS + React.',
       technologies: ['NestJS', 'Prisma', 'PostgreSQL', 'React', 'Tailwind'],
-    },
-    {
-      name: 'Taxímetro',
-      description:
-        'App móvil que mide distancia y tiempo de espera por GPS en tiempo real y calcula la tarifa con valores configurables. Incluye seguimiento en segundo plano y botón de emergencia.',
-      technologies: ['React Native', 'Expo', 'TypeScript', 'GPS'],
     },
     {
       name: 'Green Web Dev',
@@ -59,14 +64,17 @@ export class Projects {
     },
     {
       name: 'Concursos San Valentín',
-      description: 'Plataforma de concursos con tareas en segundo plano.',
+      description:
+        'Plataforma de concursos: registro con verificación por correo, sorteo desde un panel de administración y envío de correos en segundo plano.',
       technologies: ['Django', 'Vue.js', 'Redis', 'Celery', 'Docker'],
+      status: 'Prueba técnica',
       repo: 'https://github.com/CaptainChala/concursos_san_valentin',
     },
     {
       name: 'Catálogo Automotriz',
-      description: 'Catálogo web de vehículos.',
-      technologies: ['Spring Boot', 'Thymeleaf', 'MySQL', 'Docker'],
+      description: 'Catálogo web de vehículos con login por roles y mantenedor con fotos.',
+      technologies: ['Spring Boot', 'Thymeleaf', 'Spring Security', 'MySQL'],
+      status: 'Prueba técnica',
       repo: 'https://github.com/CaptainChala/CatalogoAutomotriz',
     },
   ];
