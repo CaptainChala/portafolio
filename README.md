@@ -1,59 +1,50 @@
 # Portafolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
+Mi portafolio personal: una página con mi perfil, proyectos, experiencia, educación y habilidades técnicas.
 
-## Development server
+**En vivo:** <https://captainchala.github.io/portafolio/>
 
-To start a local development server, run:
+## Secciones
 
-```bash
-ng serve
+- **Perfil:** presentación y datos de contacto.
+- **Proyectos:** los proyectos que he construido, con su stack, estado y enlaces al sitio o al repositorio cuando son públicos.
+- **Experiencia y educación.**
+- **Skills:** lenguajes, backend, frontend y móvil, datos e infraestructura, y herramientas.
+
+Es una sola página con navegación por anclas (sin rutas), con diseño adaptable a móvil y a escritorio.
+
+## Tecnologías
+
+| | |
+|---|---|
+| Framework | Angular 20 (componentes standalone, plantillas con control de flujo `@if`) |
+| Estilos | Tailwind CSS 4 + Preline |
+| Lenguaje | TypeScript |
+| Tests | Jasmine + Karma (`ng test`) |
+| Publicación | GitHub Actions + GitHub Pages |
+
+## Estructura
+
+```
+src/app/components/
+  header/ profile/ content/ projects/ experience/ education/ skills/ footer/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Los contenidos que cambian con más frecuencia (la lista de proyectos y de skills) están como datos en `projects.ts` y `skills.ts`; el resto del texto vive en las plantillas HTML de cada componente. Para agregar un proyecto basta con añadir un objeto a la lista de `projects.ts`.
 
-## Code scaffolding
+## Desarrollo
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Requiere Node.js 20 o superior.
 
 ```bash
-ng generate --help
+npm install
+npm start          # servidor de desarrollo en http://localhost:4200
+npm run build      # compila a dist/ (por defecto con base-href "/")
+npm test           # pruebas unitarias con Karma (necesita Chrome)
 ```
 
-## Building
+## Publicación
 
-To build the project run:
+Cada push a `main` ejecuta `.github/workflows/deploy.yaml`, que instala dependencias, compila con `--base-href=/portafolio/` y publica el resultado en la rama `gh-pages` con [`angular-cli-ghpages`](https://github.com/angular-schule/angular-cli-ghpages). El workflow también se puede lanzar a mano desde la pestaña *Actions*.
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El workflow usa el `GITHUB_TOKEN` que entrega Actions y firma el commit de publicación con el bot de GitHub Actions, así que no hay credenciales ni correos personales en el repositorio.

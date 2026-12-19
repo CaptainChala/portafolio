@@ -33,4 +33,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npm run ng -- deploy --repo=https://github.com/CaptainChala/portafolio.git --name="CaptainChala" --email="captainchala@hotmail.com" --base-href=/portafolio/
+          # El commit de publicación lo firma el bot de Actions: sin correos personales en el repositorio.
+          npm run ng -- deploy --repo=https://github.com/${{ github.repository }}.git --name="github-actions[bot]" --email="41898282+github-actions[bot]@users.noreply.github.com" --base-href=/portafolio/
